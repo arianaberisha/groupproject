@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TravelPro - Home</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="login.html">
+<link rel="stylesheet" href="about.html">
+<link rel="stylesheet" href="contact.html">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">TravelPro</div>
+
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html" class="btn">Login</a></li>
+    </ul>
+</nav>
+
+<header class="hero fade">
+    <h1>Explore The World</h1>
+    <p>Best travel experiences for you</p>
+</header>
+
+
+<section id="tours">
+
+<h2>Popular Destinations</h2>
+
+<div class="cards">
+
+    <div class="card">
+        <a href="#paris">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34">
+        </a>
+        <h3>Paris</h3>
+    </div>
+
+    <div class="card">
+        <a href="#bali">
+            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4">
+        </a>
+        <h3>Bali</h3>
+    </div>
+
+    <div class="card">
+        <a href="#dubai">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c">
+        </a>
+        <h3>Dubai</h3>
+    </div>
+
+</div>
+
+</section>
+        
+
+<div id="paris" class="modal">
+  <div class="modal-box">
+
+    <a href="#" class="close">✕</a>
+
+    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34">
+
+    <h2>Paris, France</h2>
+
+    <p>
+        Paris is the City of Love with Eiffel Tower, museums and amazing food.
+        Perfect for romantic trips and sightseeing adventures.
+    </p>
+
+    <div class="rating">⭐⭐⭐⭐⭐ 4.8/5</div>
+
+    <button>Book Now</button>
+
+  </div>
+</div>
+
+
+<div id="bali" class="modal">
+  <div class="modal-box">
+
+    <a href="#" class="close">✕</a>
+
+    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4">
+
+    <h2>Bali, Indonesia</h2>
+
+    <p>
+        Bali is a tropical paradise with beaches, temples and jungle adventures.
+    </p>
+
+    <div class="rating">⭐⭐⭐⭐⭐ 4.9/5</div>
+
+    <button>Book Now</button>
+
+  </div>
+</div>
+
+<div id="dubai" class="modal">
+  <div class="modal-box">
+
+    <a href="#" class="close">✕</a>
+
+    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c">
+
+    <h2>Dubai, UAE</h2>
+
+    <p>
+        Dubai is a luxury city with skyscrapers, desert safari and shopping malls.
+    </p>
+
+    <div class="rating">⭐⭐⭐⭐⭐ 4.7/5</div>
+
+    <button>Book Now</button>
+
+  </div>
+</div>
+    </div>
+
+</div>
+
+</section>
+
+<section class="booking fade">
+    <h2>Book Your Trip</h2>
+
+    <form>
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email">
+        <input type="date">
+        <button>Book Now</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 TravelPro</p>
+</footer>
+
+
+
+
+<script>
+
+let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+function toggleFav(name, img){
+
+    let index = favorites.findIndex(f => f.name === name);
+
+    if(index === -1){
+        favorites.push({name, img});
+    } else {
+        favorites.splice(index,1);
+    }
+
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+    renderFav();
+}
+
+function renderFav(){
+
+    let list = document.getElementById("favList");
+    list.innerHTML = "";
+
+    favorites.forEach(f => {
+        list.innerHTML += `
+            <div class="fav-item">
+                <img src="${f.img}">
+                <h4>${f.name}</h4>
+            </div>
+        `;
+    });
+
+}
+
+renderFav();
+
+</script>
+
+</body>
+</html>
